@@ -1,0 +1,14 @@
+From: sender@example.com
+To: receiver@example.com
+Subject: Secure Email Authentication Test
+Date: Mon, 30 Nov 2026 11:45:00 +0530
+Message-ID: <test001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello,
+
+This is a sample email for testing the Secure Email Authentication Gateway.
+
+Regards,
+Test Sender

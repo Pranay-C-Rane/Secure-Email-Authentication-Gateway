@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Email Authentication Gateway</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Secure Email Authentication Gateway</h1>
+            <p>Analyze SPF, DKIM and DMARC authentication</p>
+        </header>
+
+        <form method="POST">
+
+            <label>Email Headers</label>
+            <textarea
+                name="email_header"
+                rows="12"
+                placeholder="Paste your raw email headers here..."
+                required></textarea>
+
+            <label>Sender IP Address</label>
+            <input
+                type="text"
+                name="sender_ip"
+                placeholder="Example: 192.0.2.10"
+                required>
+
+            <label>HELO Domain</label>
+            <input
+                type="text"
+                name="helo_domain"
+                placeholder="Example: mail.example.com"
+                required>
+
+            <button type="submit">Analyze Email</button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                <strong>Error:</strong> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <section class="results">
+
+                <h2>Analysis Results</h2>
+
+                <h3>Email Information</h3>
+                <p><strong>From:</strong> {{ result.email.from }}</p>
+                <p><strong>To:</strong> {{ result.email.to }}</p>
+                <p><strong>Subject:</strong> {{ result.email.subject }}</p>
+
+                <h3>Authentication Status</h3>
+
+                <p>
+                    <strong>SPF:</strong>
+                    {{ result.authentication.spf.status }}
+                </p>
+
+                <p>
+                    <strong>DKIM:</strong>
+                    {{ result.authentication.dkim }}
+                </p>
+
+                <p>
+                    <strong>DMARC:</strong>
+                    {{ result.authentication.dmarc.dmarc_status }}
+                </p>
+
+                <h3>Alignment Details</h3>
+
+                <p>
+                    SPF Alignment:
+                    {{ result.authentication.dmarc.spf_aligned }}
+                </p>
+
+                <p>
+                    DKIM Alignment:
+                    {{ result.authentication.dmarc.dkim_aligned }}
+                </p>
+
+            </section>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

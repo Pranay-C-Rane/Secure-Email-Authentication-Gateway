@@ -1,0 +1,18 @@
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private DKIM keys
+keys/
+*.pem
+*.key
+
+# Environment variables
+.env
+
+# Test and temporary files
+.pytest_cache/

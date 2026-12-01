@@ -1,0 +1,6 @@
+Flask
+dnspython
+cryptography
+dkimpy
+pyspf
+tldextract

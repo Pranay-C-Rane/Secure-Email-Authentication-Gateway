@@ -1,0 +1,22 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=example.com;
+ i=@example.com; q=dns/txt; s=test; t=1796020389; h=from : to : subject
+ : date : message-id; bh=tRV1RmuEkVg0GjQ9ZVZGcRU+pQ8xbCZbpHvnNwu7zmU=;
+ b=Do5rKkVUhH3iaiqShJKjf9AsckpDSzjPHhuURIcXeSNNGr1Qa2Y8JImd2D142OXhGldme
+ uPVLwz9S0djNCLReuPB1+UQUIo1UvGPqniBv9vEC4rvfTcX0XnjxKjLINRfM/snGcQTvhTG
+ sKWMVjE+IqKvQKNhWLsqpupc653Qm6NQOYijLCXss+eeWdoxe7DohtiA50MKMF//F8Khf2w
+ T0397g4RHOWXiAWH1R0rEpqKc6kGOAX6xbiPdHtg/ZRZ7eNXvk4xq1l/aQFFB/h9RVzvCdg
+ cE0/bMnqqrhKFMRQH452aoD9vw1pDdFJlcNYV4itqVEtlKoKWplU14P6ChXw==
+From: sender@example.com
+To: receiver@example.com
+Subject: Secure Email Authentication Test
+Date: Mon, 30 Nov 2026 11:45:00 +0530
+Message-ID: <test001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello,
+
+This is a sample email for testing the Secure Email Authentication Gateway.
+
+Regards,
+Test Sender
